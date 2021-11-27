@@ -1,4 +1,4 @@
 # Playwright.Synchronization
-Synchronization methods for playwright
+Synchronous methods for playwright
 ## Install
 dotnet add package Playwright.Synchronization --version 1.17.0
