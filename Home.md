@@ -10,9 +10,13 @@ Run commands:
 
 `cd PlaywrightTests`
 
-`dotnet add package Microsoft.Playwright.NUnit --version 1.17.2`
+`dotnet add package Playwright.Synchronous --version 1.17.0.7`
+
+`dotnet add package Playwright.FluentAssertions --version 1.17.0.11`
 
 `dotnet add package Playwright.PageObjectModel --version 1.17.0.8`
+
+`dotnet add package Microsoft.Playwright.NUnit --version 1.17.2`
 
 `playwright install`
 
@@ -166,5 +170,88 @@ public class ResultPage : UIPage
     public SearchBar<ResultPage> SearchBar => new(this, "form#sb_form");
 
     public SearchResult<ResultPage> SearchResult => new(this, "div#b_tween");
+}
+```
+
+Create folder Support
+
+Create file BingTest.cs
+
+```csharp
+using BingPageObjectModel.Pages;
+using Microsoft.Playwright.NUnit;
+using Playwright.Synchronous;
+
+namespace BingSearchTests.NUnit.Support;
+
+public class BingTest : ContextTest
+{
+    public MainPage OpenMainPage()
+    {
+        //Desktop Chrome
+        //Galaxy S5
+        var options = Playwright.Devices["Desktop Chrome"];
+        options.Locale = "en-US";
+
+        var context = this.NewContext(options).GetAwaiter().GetResult();
+        var page = context.NewPage();
+
+        page.Goto("https://bing.com");
+
+        return new MainPage(page);
+    }
+}
+```
+
+Create folder Tests
+
+Create file Tests.cs
+
+```csharp
+using BingSearchTests.NUnit.Support;
+using NUnit.Framework;
+using Playwright.FluentAssertions;
+
+namespace BingSearchTests;
+
+public class Tests : BingTest
+{
+    // assert for page model
+    [Test]
+    public void Test1()
+    {
+        OpenMainPage().Should().HaveTitle("Bing");
+    }
+
+    // assert for block model
+    // parameterized test
+    [Test]
+    [TestCase("playwright")]
+    [TestCase("windows 11")]
+    public void Test2(string searchText)
+    {
+        OpenMainPage()
+            .SearchBar
+            .SearchByText($"{searchText}")
+            .Should().HaveTitle($"{searchText} - Bing")
+            .SearchBar
+            .SearchByText($"{searchText}")
+            .Should().HaveTitle($"{searchText} - Bing");
+    }
+
+    // assert primitive types
+    [Test]
+    public void Test3()
+    {
+        OpenMainPage()
+            .SearchBar.SearchByText("playwright")
+            .SearchResult.VerifyThat(block =>
+            {
+                block.ResultCount.Should().Be("4 310 000 results");
+                // other tests for primitive types
+            })
+            .UpToPage()
+            .SearchBar.VerifyThat(block => block.SearchText.Should().Be("playwright"));
+    }
 }
 ```
