@@ -22,9 +22,10 @@ Run commands:
 
 # First test project
 
-Create base folder Models
+Create folder Models for configuration of block and page models
 
 Create file UIBlock.cs
+
 ```csharp
 using Microsoft.Playwright;
 using Playwright.PageObjectModel;
@@ -68,9 +69,11 @@ public class UIPage : PageModel
 }
 ```
 
-Create folder Blocks
+Create folder Blocks for description blocks of pages
 
 Add file SearchBar.cs
+Add class SearchBar with two default constructors
+
 ```csharp
 using BingPageObjectModel.Models;
 using BingPageObjectModel.Pages;
@@ -105,6 +108,8 @@ public class SearchBar<TPageModel> : UIBlock<TPageModel>
 ```
 
 Add file SearchResult.cs
+Add class SearchResult with two default constructors
+
 ```csharp
 using BingPageObjectModel.Models;
 using Microsoft.Playwright;
@@ -128,9 +133,10 @@ public class SearchResult<TPageModel> : UIBlock<TPageModel>
 }
 ```
 
-Create folder Pages
+Create folder Pages for pages description
 
 Create file MainPage.cs
+Add class MainPage with the default constructor
 
 ```csharp
 using BingPageObjectModel.Blocks;
@@ -152,6 +158,7 @@ public class MainPage : UIPage
 ```
 
 Create file ResultPage.cs
+Add class ResultPage with the default constructor
 
 ```csharp
 using BingPageObjectModel.Blocks;
@@ -176,6 +183,8 @@ public class ResultPage : UIPage
 Create folder Support
 
 Create file BingTest.cs
+
+Create class BingTest for the open main page
 
 ```csharp
 using BingPageObjectModel.Pages;
