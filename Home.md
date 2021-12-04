@@ -262,4 +262,4 @@ public class Tests : BingTest
 ```
 
 Sample test project 
-https://github.com/evgenynazarchuk/Playwright.PageObjectModel/tree/master/Tests/BingSearchTests.NUnit
+https://github.com/evgenynazarchuk/Playwright.PageObjectModel/tree/master/Tests
