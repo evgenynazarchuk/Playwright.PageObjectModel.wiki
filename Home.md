@@ -10,10 +10,6 @@ Run commands:
 
 `cd PlaywrightTests`
 
-`dotnet add package Playwright.Synchronous --version 1.17.0.7`
-
-`dotnet add package Playwright.FluentAssertions --version 1.17.0.11`
-
 `dotnet add package Playwright.PageObjectModel --version 1.17.0.8`
 
 `dotnet add package Microsoft.Playwright.NUnit --version 1.17.2`
