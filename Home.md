@@ -68,6 +68,7 @@ public class UIPage : PageModel
 Create folder Blocks for description blocks of pages
 
 Add file SearchBar.cs
+
 Add class SearchBar with two default constructors
 
 ```csharp
@@ -104,6 +105,7 @@ public class SearchBar<TPageModel> : UIBlock<TPageModel>
 ```
 
 Add file SearchResult.cs
+
 Add class SearchResult with two default constructors
 
 ```csharp
@@ -132,6 +134,7 @@ public class SearchResult<TPageModel> : UIBlock<TPageModel>
 Create folder Pages for pages description
 
 Create file MainPage.cs
+
 Add class MainPage with the default constructor
 
 ```csharp
@@ -154,6 +157,7 @@ public class MainPage : UIPage
 ```
 
 Create file ResultPage.cs
+
 Add class ResultPage with the default constructor
 
 ```csharp
