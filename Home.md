@@ -10,9 +10,9 @@ Run commands:
 
 `cd PlaywrightTests`
 
-`dotnet add package Playwright.PageObjectModel --version 1.17.0.8`
+`dotnet add package Playwright.PageObjectModel --version 1.17.3.1`
 
-`dotnet add package Microsoft.Playwright.NUnit --version 1.17.2`
+`dotnet add package Microsoft.Playwright.NUnit --version 1.17.3`
 
 `playwright install`
 
